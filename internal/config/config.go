@@ -1,10 +1,11 @@
 package config
 
 import (
+	"os"
+
 	"github.com/go-playground/validator/v10"
 	_ "github.com/go-playground/validator/v10"
 	yaml "gopkg.in/yaml.v2"
-	"os"
 )
 
 type Config struct {
@@ -15,6 +16,8 @@ type Config struct {
 	LocalPassword string `validate:"required" yaml:"local_password"`
 	LocalHost     string `validate:"required" yaml:"localhost"`
 	TunnelAddress string `validate:"required" yaml:"tunnel_address"`
+	DaemonMode    bool   `validate:"omitempty" yaml:"daemon_mode"`
+	VpnOnly       bool   `validate:"omitempty" yaml:"vpn_only"`
 }
 
 func LoadConfig() (*Config, error) {
@@ -24,7 +27,7 @@ func LoadConfig() (*Config, error) {
 		return nil, err
 	}
 
-	cfg := &Config{}
+	cfg := new(Config)
 
 	if err := yaml.Unmarshal(file, &cfg); err != nil {
 		return nil, err
