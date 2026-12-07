@@ -7,6 +7,7 @@ require (
 	github.com/jroimartin/gocui v0.5.0
 	github.com/miekg/dns v1.1.65
 	github.com/rs/zerolog v1.34.0
+	github.com/things-go/go-socks5 v0.1.4
 	golang.org/x/crypto v0.37.0
 	golang.org/x/net v0.35.0
 	gopkg.in/yaml.v2 v2.4.0

@@ -3,7 +3,9 @@ package tunnel
 import "fmt"
 
 func (s *Service) SetupSSHKey() error {
-
+	if s.sshKeysRepository == nil {
+		return nil
+	}
 	if s.keyInstalled {
 		return nil
 	}
