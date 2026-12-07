@@ -20,15 +20,17 @@ type Repository struct {
 	localUsername string
 	localHost     string
 	tunnelAddress string
+	checkTimeout  time.Duration
 }
 
-func NewRepository(localUsername, localHost, tunnelAddress string) *Repository {
+func NewRepository(localUsername, localHost, tunnelAddress string, checkTimeout time.Duration) *Repository {
 	// Конкретные параметры команды:
 	//  ssh -D 192.168.64.8:8080 -N nikolai@127.0.0.1
 	return &Repository{
 		localUsername: localUsername,
 		localHost:     localHost,
 		tunnelAddress: tunnelAddress,
+		checkTimeout:  checkTimeout,
 	}
 }
 
@@ -146,7 +148,7 @@ func (r *Repository) CheckHealthTCP() (bool, error) {
 		return false, fmt.Errorf("создание SOCKS5 dialer: %w", err)
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), r.checkTimeout)
 	defer cancel()
 
 	conn, err := dialer.(proxy.ContextDialer).DialContext(ctx, "tcp", r.tunnelAddress)
